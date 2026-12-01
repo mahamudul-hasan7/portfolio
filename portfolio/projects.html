@@ -30,6 +30,8 @@
   </style>
 </head>
 <body>
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
   <div class="bg-grid"></div>
   <div class="bg-aurora"></div>
   <div class="bg-orbs" aria-hidden="true"></div>
@@ -49,6 +51,7 @@
       <li><a href="/projects" class="active">Projects</a></li>
       <li><a href="/blogs">Blogs</a></li>
       <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/resume">Resume</a></li>
       <li><a href="/contact">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -77,177 +80,245 @@
     <div class="subpage-wrap">
       <h1 class="subpage-title">All Projects</h1>
       <p class="subpage-lead">Real builds where I focused on usability, clean architecture, and outcomes that can be measured.</p>
-      <section id="projects">
-        <div class="project-section-meta">
-          <span>3 spotlight projects</span>
-          <span>Product + engineering mindset</span>
-          <span>Built with iteration and feedback</span>
+          <section id="projects">
+        <div class="projects-tabs" role="tablist" aria-label="Project Categories">
+          <button type="button" class="proj-tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (3)</button>
+          <button type="button" class="proj-tab-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack Web</button>
+          <button type="button" class="proj-tab-btn" data-filter="nextjs" role="tab" aria-selected="false">Next.js &amp; Supabase</button>
+          <button type="button" class="proj-tab-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; SQL</button>
         </div>
-        <div class="projects-list">
 
-          <article class="card project-card" data-tone="emerald">
-            <div class="project-banner project-banner-emerald">
-              <div class="project-banner-icons">
-                <span class="pbi pbi-html">HTML</span>
-                <span class="pbi pbi-css">CSS</span>
-                <span class="pbi pbi-js">JavaScript</span>
+        <div class="projects-grid-modern">
+          <!-- Project 01: BrainRoot Digital Library -->
+          <article class="proj-card-v3 proj-tone-emerald" data-category="fullstack">
+            <!-- Browser Window Mockup Top -->
+            <div class="proj-browser-bar">
+              <div class="proj-window-dots">
+                <span class="pdot dot-red"></span>
+                <span class="pdot dot-yellow"></span>
+                <span class="pdot dot-green"></span>
               </div>
-              <div class="project-banner-bottom">
-                <span class="project-number">#01</span>
-                <span class="project-card-status status-live">● Live</span>
+              <div class="proj-url-bar">
+                <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+                <span>library-mahamud.vercel.app</span>
               </div>
+              <span class="proj-live-indicator"><i class="live-pulse"></i> LIVE</span>
             </div>
-            <div class="project-content">
-              <p class="project-kicker">Frontend Engineering · 2026</p>
-              <h3>Smart City Complaint Management System</h3>
-              <p class="project-desc">A complaint management system with frontend and backend modules, database SQL files, ERD/schema assets, and civic issue workflow structure.</p>
-              <div class="tech-badges">
-                <span class="badge-tech">HTML</span>
-                <span class="badge-tech">CSS</span>
-                <span class="badge-tech">JavaScript</span>
-              </div>
-              <div class="project-links">
-                <a href="https://smart-city-mahamud.vercel.app/" class="project-link project-link-live" target="_blank" rel="noopener noreferrer">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  Live Preview
-                </a>
-                <a href="https://github.com/mahamudul-hasan7/smart_city" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-                  Source Code
-                </a>
-              </div>
-              <button type="button" class="project-read-more" aria-expanded="false" aria-controls="pp-more-1">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <div id="pp-more-1" class="project-more-content" hidden>
-                <div class="project-proof-grid">
-                  <div class="project-proof"><span>95+</span>Lighthouse Score</div>
-                  <div class="project-proof"><span>100%</span>Responsive</div>
-                  <div class="project-proof"><span>8+</span>Sections Built</div>
-                </div>
-                <ul class="project-highlights">
-                  <li>Recruiter-optimized: story → proof → contact flow</li>
-                  <li>Reusable section patterns for fast content updates</li>
-                  <li>Clean animations without sacrificing readability</li>
-                </ul>
-                <div class="project-meta-row">
-                  <span class="project-meta-chip">Status: Live</span>
-                  <span class="project-meta-chip">Role: Design + Dev</span>
-                </div>
-              </div>
-            </div>
-          </article>
 
-          <article class="card project-card" data-tone="cyan">
-            <div class="project-banner project-banner-cyan">
-              <div class="project-banner-icons">
-                <span class="pbi pbi-react">React</span>
-                <span class="pbi pbi-node">Node.js</span>
-                <span class="pbi pbi-mongo">MongoDB</span>
-              </div>
-              <div class="project-banner-bottom">
-                <span class="project-number">#02</span>
-                <span class="project-card-status status-ongoing">◉ Ongoing</span>
-              </div>
-            </div>
-            <div class="project-content">
-              <p class="project-kicker">Full-Stack Product · Ongoing</p>
-              <h3>Digital Library Platform</h3>
-              <p class="project-desc">A digital library platform with authentication, collections, explore, login, profile, reader, register, wishlist, API client, and database files.</p>
-              <div class="tech-badges">
-                <span class="badge-tech">React</span>
-                <span class="badge-tech">Node.js</span>
-                <span class="badge-tech">MongoDB</span>
-              </div>
-              <div class="project-links">
-                <button type="button" class="project-link project-link-live project-open-more" data-target="pp-more-2">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  View Details
-                </button>
-                <a href="https://github.com/mahamudul-hasan7/BrainRoot-Library" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-                  Source Code
-                </a>
-              </div>
-              <button type="button" class="project-read-more" aria-expanded="false" aria-controls="pp-more-2">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <div id="pp-more-2" class="project-more-content" hidden>
-                <div class="project-proof-grid">
-                  <div class="project-proof"><span>3x</span>Faster Discovery</div>
-                  <div class="project-proof"><span>Tag + Search</span>Filtering</div>
-                  <div class="project-proof"><span>Markdown</span>Workflow</div>
-                </div>
-                <ul class="project-highlights">
-                  <li>Post lifecycle from draft to publish with clean data flow</li>
-                  <li>Content discovery via tags and full-text search</li>
-                  <li>Architecture designed for growth and maintainability</li>
-                </ul>
-                <div class="project-meta-row">
-                  <span class="project-meta-chip">Status: In Progress</span>
-                  <span class="project-meta-chip">Focus: Backend + UX</span>
+            <!-- Project Hero Graphic Area -->
+            <div class="proj-visual-banner proj-vis-emerald">
+              <div class="proj-visual-content">
+                <div class="proj-vis-icon">📚</div>
+                <div class="proj-vis-text">
+                  <span class="proj-vis-heading">Digital Library &amp; Reader Portal</span>
+                  <span class="proj-vis-sub">Catalog · Wishlists · Reading Tracker · Member Accounts</span>
                 </div>
               </div>
+              <div class="proj-metrics-row">
+                <div class="pmetric"><strong>300+</strong><span>Books</span></div>
+                <div class="pmetric"><strong>100%</strong><span>Responsive</span></div>
+                <div class="pmetric"><strong>SQL</strong><span>Storage</span></div>
+              </div>
             </div>
-          </article>
 
-          <article class="card project-card" data-tone="amber">
-            <div class="project-banner project-banner-amber">
-              <div class="project-banner-icons">
-                <span class="pbi pbi-figma">Figma</span>
-                <span class="pbi pbi-html">HTML</span>
-                <span class="pbi pbi-css">CSS</span>
-              </div>
-              <div class="project-banner-bottom">
-                <span class="project-number">#03</span>
-                <span class="project-card-status status-concept">◈ Concept</span>
-              </div>
-            </div>
-            <div class="project-content">
-              <p class="project-kicker">UX + Product Thinking · 2025</p>
-              <h3>Personal Portfolio Website</h3>
-              <p class="project-desc">A production static portfolio with resume, project, blog, gallery, contact, and content-driven sections.</p>
-              <div class="tech-badges">
-                <span class="badge-tech">Figma</span>
-                <span class="badge-tech">HTML</span>
-                <span class="badge-tech">CSS</span>
-              </div>
-              <div class="project-links">
-                <button type="button" class="project-link project-link-live project-open-more" data-target="pp-more-3">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  View Details
-                </button>
-                <a href="https://github.com/mahamudul-hasan7/portfolio" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-                  <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-                  Source Code
-                </a>
-              </div>
-              <button type="button" class="project-read-more" aria-expanded="false" aria-controls="pp-more-3">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <div id="pp-more-3" class="project-more-content" hidden>
-                <div class="project-proof-grid">
-                  <div class="project-proof"><span>Single View</span>Tasks + Deadlines</div>
-                  <div class="project-proof"><span>Low Friction</span>Info Flow</div>
-                  <div class="project-proof"><span>Scalable</span>Components</div>
-                </div>
-                <ul class="project-highlights">
-                  <li>Visual hierarchy optimized for quick student decisions</li>
-                  <li>Card-based system for scalable dashboard components</li>
-                  <li>Concept aligned with real academic workflows</li>
-                </ul>
-                <div class="project-meta-row">
-                  <span class="project-meta-chip">Status: Concept</span>
-                  <span class="project-meta-chip">Goal: UX Research</span>
-                </div>
-              </div>
-            </div>
-          </article>
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>FULL-STACK WEB APP</span>
+            <span class="proj-year-tag">2026</span>
+          </div>
+          <h3 class="proj-title-v3">BrainRoot Digital Library</h3>
+          <p class="proj-desc-v3">A comprehensive web platform featuring catalog exploration, personalized user bookshelves, real-time reading progress, wishlists, and seamless book review management.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">JavaScript</span>
+            <span class="ptech-pill">SQL</span>
+            <span class="ptech-pill">HTML5 / CSS3</span>
+            <span class="ptech-pill">Web APIs</span>
+            <span class="ptech-pill">Vercel</span>
+          </div>
 
+          <ul class="proj-feature-bullets">
+            <li>Dynamic book catalog with instant search, category filters, and live reader previews</li>
+            <li>Member accounts with saved reading status, ratings, and organized personal wishlists</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://library-mahamud.vercel.app" class="pbtn pbtn-primary pbtn-emerald" target="_blank" rel="noopener noreferrer">
+              <span>Live Preview</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/mahamudul-hasan7/BrainRoot-Library" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
+          </div>
         </div>
-        <div class="projects-cta" style="margin-top:2rem;">
-          <a href="https://github.com/mahamudul-hasan7" class="projects-view-all btn dark-btn" target="_blank" rel="noopener noreferrer">
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-            View All on GitHub
-          </a>
+      </article>
+
+      <!-- Project 02: FYDP Project & Team Portal -->
+      <article class="card proj-card-v3 proj-tone-cyan" data-category="nextjs">
+        <!-- Browser Window Mockup Top -->
+        <div class="proj-browser-bar">
+          <div class="proj-window-dots">
+            <span class="pdot dot-red"></span>
+            <span class="pdot dot-yellow"></span>
+            <span class="pdot dot-green"></span>
+          </div>
+          <div class="proj-url-bar">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+            <span>fydpinfo.vercel.app</span>
+          </div>
+          <span class="proj-live-indicator"><i class="live-pulse"></i> LIVE</span>
         </div>
-      </section>
+
+        <!-- Project Hero Graphic Area -->
+        <div class="proj-visual-banner proj-vis-cyan">
+          <div class="proj-visual-content">
+            <div class="proj-vis-icon">⚡</div>
+            <div class="proj-vis-text">
+              <span class="proj-vis-heading">FYDP Team &amp; Milestone Portal</span>
+              <span class="proj-vis-sub">Next.js 14 · Supabase Database · Mobile-First UI</span>
+            </div>
+          </div>
+          <div class="proj-metrics-row">
+            <div class="pmetric"><strong>Next.js 14</strong><span>App Router</span></div>
+            <div class="pmetric"><strong>Realtime</strong><span>Supabase</span></div>
+            <div class="pmetric"><strong>Tailwind</strong><span>Design</span></div>
+          </div>
+        </div>
+
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>NEXT.JS + SUPABASE SYSTEM</span>
+            <span class="proj-year-tag">2026</span>
+          </div>
+          <h3 class="proj-title-v3">FYDP Project &amp; Team Portal</h3>
+          <p class="proj-desc-v3">A mobile-first team collaboration and project info portal built for FYDP milestone management with live Supabase database integration and responsive dashboards.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">Next.js 14</span>
+            <span class="ptech-pill">React</span>
+            <span class="ptech-pill">Supabase</span>
+            <span class="ptech-pill">Tailwind CSS</span>
+            <span class="ptech-pill">TypeScript / JS</span>
+          </div>
+
+          <ul class="proj-feature-bullets">
+            <li>Next.js App Router with server-rendered components for instantaneous page loads</li>
+            <li>Live Supabase schema integration with Row Level Security for structured team rosters</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://fydpinfo.vercel.app" class="pbtn pbtn-primary pbtn-cyan" target="_blank" rel="noopener noreferrer">
+              <span>Live Preview</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/mahamudul-hasan7/FYDP-Project-info-and-management-website" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03: E-Commerce Market Platform -->
+      <article class="card proj-card-v3 proj-tone-amber" data-category="backend">
+        <!-- Browser Window Mockup Top -->
+        <div class="proj-browser-bar">
+          <div class="proj-window-dots">
+            <span class="pdot dot-red"></span>
+            <span class="pdot dot-yellow"></span>
+            <span class="pdot dot-green"></span>
+          </div>
+          <div class="proj-url-bar">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+            <span>github.com/.../e-commerce-market</span>
+          </div>
+          <span class="proj-arch-indicator">◈ ARCHITECTURE</span>
+        </div>
+
+        <!-- Project Hero Graphic Area -->
+        <div class="proj-visual-banner proj-vis-amber">
+          <div class="proj-visual-content">
+            <div class="proj-vis-icon">🛒</div>
+            <div class="proj-vis-text">
+              <span class="proj-vis-heading">E-Commerce Multi-Tier Engine</span>
+              <span class="proj-vis-sub">Node.js · Relational SQL · Secure REST API</span>
+            </div>
+          </div>
+          <div class="proj-metrics-row">
+            <div class="pmetric"><strong>Node.js</strong><span>Backend</span></div>
+            <div class="pmetric"><strong>SQL</strong><span>Schema</span></div>
+            <div class="pmetric"><strong>REST</strong><span>APIs</span></div>
+          </div>
+        </div>
+
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>BACKEND &amp; SYSTEM ARCHITECTURE</span>
+            <span class="proj-year-tag">2026</span>
+          </div>
+          <h3 class="proj-title-v3">E-Commerce Market Platform</h3>
+          <p class="proj-desc-v3">A structured multi-tier e-commerce architecture designed for customer storefronts, role-based admin inventory management, cart workflows, and secure payment handling.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">Node.js</span>
+            <span class="ptech-pill">Express</span>
+            <span class="ptech-pill">SQL</span>
+            <span class="ptech-pill">REST APIs</span>
+            <span class="ptech-pill">Security</span>
+          </div>
+
+          <ul class="proj-feature-bullets">
+            <li>Clean multi-tier separation between storefront client, admin back-office, and API layer</li>
+            <li>Normalized SQL database model for products, orders, authentication, and inventory</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" class="pbtn pbtn-primary pbtn-amber" target="_blank" rel="noopener noreferrer">
+              <span>Architecture Specs</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    
+    <div class="projects-cta fade-in" style="margin-top: 2.8rem; text-align: center;">
+      <a href="/" class="btn dark-btn projects-view-all">&larr; Back to Portfolio</a>
+    </div>
+      
+    </div>
+  </section>
     </div>
   </main>
+  <footer>
+    <div class="footer-divider"></div>
+    <div class="footer-content">
+      <div class="footer-left">&copy; 2026 Mahamudul Hasan. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+        <a href="/blogs">Blogs</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/resume">Resume</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/rakibmahamudh" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook profile"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1877f2"/><path d="M18.7 10.2h2.3V7.3h-2.7c-3.1 0-4.8 1.9-4.8 4.7v2.1H11v2.9h2.5v7.6h3.1V17h2.8l.5-2.9h-3.3v-1.8c0-1.1.4-2.1 2.1-2.1z" fill="#fff"/></svg></a>
+        <a href="https://github.com/mahamudul-hasan7" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub profile"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#232b2d"/><path d="M16 6a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-2c-3 .7-3.7-1.3-3.7-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 1.5 2.7 1.1.1-.7.4-1.1.7-1.3-2.4-.3-5-1.2-5-5.2 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 015.1 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 4-2.6 4.9-5 5.2.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0016 6z" fill="#fff"/></svg></a>
+        <a href="https://www.linkedin.com/in/mahamudulxhasan/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn profile"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#0077b5"/><path d="M10.5 13.5v8h3v-8h-3zm1.5-1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm4.5 1.5v8h3v-4c0-1.1.9-2 2-2s2 .9 2 2v4h3v-4.5c0-2.5-2-4.5-4.5-4.5s-4.5 2-4.5 4.5z" fill="#fff"/></svg></a>
+      </div>
+    </div>
+  </footer>
   <script src="js/content-loader.js"></script>
   <script src="js/script.js"></script>
 </body>

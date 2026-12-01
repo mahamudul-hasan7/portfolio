@@ -1,24 +1,24 @@
 {
   "profile": {
     "name": "Mahamudul Hasan",
-    "badge": "CSE Student · Software Engineering & Game Development",
+    "badge": "CSE Student · Software Engineering & Web Development",
     "headline": "Hi there! I'm Mahamudul Hasan",
     "typewriter": [
       "CSE Student at UIU",
       "Software Engineering Learner",
-      "Game Development Enthusiast",
-      "Project Builder"
+      "Full-Stack Web Builder",
+      "Problem Solving Enthusiast"
     ],
-    "summary": "I am studying Computer Science and Engineering at United International University, with interests in software engineering, web-based systems, and game development. I enjoy building practical projects with clear structure, useful interfaces, and maintainable code.",
+    "summary": "I am studying Computer Science and Engineering at United International University, with interests in software engineering, modern web applications, and system architecture. I enjoy building practical projects with clear structure, useful interfaces, and maintainable code.",
     "location": "Bangladesh",
     "institution": "United International University"
   },
   "about": {
-    "label": "About Me",
-    "title": "I Build Practical Digital Experiences",
-    "primary": "I am Mahamudul Hasan, a CSE student at United International University. My academic path started with a science background and now focuses on software engineering fundamentals, programming, databases, and project-based development.",
-    "secondary": "My public projects include a smart city complaint management system, a digital library platform, and this personal portfolio. I am especially interested in growing as a software engineer and exploring game development through stronger programming and system design skills.",
-    "quote": "I believe good software starts with clear thinking, consistent practice, and useful real-world projects."
+    "label": "ABOUT ME",
+    "title": "Engineering with Purpose, Crafting with Precision",
+    "primary": "I am Mahamudul Hasan, a computer science student and software builder at United International University. I specialize in bridging clean frontend interfaces with resilient backend architectures using modern technologies like Next.js, React, Node.js, and SQL.",
+    "secondary": "Outside coursework, I dedicate my time to building production-ready projects, relational database modeling, and problem-solving. I focus on writing maintainable, readable, and scalable software built for real-world impact.",
+    "quote": "I believe great software is built where clarity, performance, and craftsmanship meet."
   },
   "resume": {
     "name": "Md. Mahamudul Hasan",
@@ -47,68 +47,132 @@
   },
   "projects": [
     {
-      "title": "Smart City Complaint Management System",
-      "status": "Live",
-      "meta": "Web Application · PHP + SQL",
-      "description": "A complaint management system with frontend and backend modules, database SQL files, ERD/schema assets, and a public repository for tracking civic issue workflows.",
-      "tech": "PHP, SQL, HTML, CSS, JavaScript",
-      "liveUrl": "https://smart-city-mahamud.vercel.app/",
-      "codeUrl": "https://github.com/mahamudul-hasan7/smart_city"
-    },
-    {
-      "title": "Digital Library Platform",
-      "status": "Live",
-      "meta": "Web Platform · JavaScript + PHP",
-      "description": "A digital library project with backend, collections, explore, login, profile, reader, register, wishlist, authentication, API client, and database-related files.",
-      "tech": "JavaScript, PHP, CSS, HTML, SQL",
-      "liveUrl": "https://library-mahamud.vercel.app/",
+      "title": "BrainRoot Digital Library",
+      "status": "● Live",
+      "meta": "Full-Stack Web Platform · 2026",
+      "description": "A feature-rich digital library platform with user accounts, collections, reading progress tracking, wishlist management, and interactive reader workflows.",
+      "tech": "JavaScript, HTML5, CSS3, Web APIs, SQL",
+      "liveUrl": "https://library-mahamud.vercel.app",
       "codeUrl": "https://github.com/mahamudul-hasan7/BrainRoot-Library"
     },
     {
-      "title": "Personal Portfolio Website",
-      "status": "Live",
-      "meta": "Frontend Portfolio · HTML/CSS/JavaScript",
-      "description": "A production static portfolio with resume, project, blog, gallery, contact, and content-driven sections, plus an archived Next.js experiment.",
-      "tech": "HTML, CSS, JavaScript, Vercel",
-      "liveUrl": "/",
-      "codeUrl": "https://github.com/mahamudul-hasan7/portfolio"
+      "title": "FYDP Project & Team Portal",
+      "status": "● Live",
+      "meta": "Next.js App · Supabase Backend",
+      "description": "A mobile-first team collaboration and project info portal built for FYDP milestone management with live Supabase database integration and responsive dashboards.",
+      "tech": "Next.js, React, Supabase, Tailwind CSS, JavaScript",
+      "liveUrl": "https://fydpinfo.vercel.app",
+      "codeUrl": "https://github.com/mahamudul-hasan7/FYDP-Project-info-and-management-website"
+    },
+    {
+      "title": "E-Commerce Market Platform",
+      "status": "◉ Architecture",
+      "meta": "Full-Stack System · Node.js + SQL",
+      "description": "A structured multi-tier e-commerce architecture designed for customer storefronts, role-based admin inventory management, cart workflows, and secure payment handling.",
+      "tech": "Node.js, Express, JavaScript, SQL, REST APIs",
+      "liveUrl": "https://github.com/mahamudul-hasan7/e-commerce-market",
+      "codeUrl": "https://github.com/mahamudul-hasan7/e-commerce-market"
     }
   ],
   "blogs": [
     {
-      "title": "How to Build a Portfolio That Feels Professional",
+      "title": "How to Build a Developer Portfolio That Gets You Hired",
       "date": "Mar 2026",
-      "readTime": "6 min read",
-      "description": "A practical guide to structure, storytelling, and visual decisions that make a developer portfolio stand out.",
-      "tags": "HTML, CSS, JavaScript"
-    },
-    {
-      "title": "JavaScript Animation Tricks for Smoother UI",
-      "date": "Feb 2026",
       "readTime": "5 min read",
-      "description": "Learn animation patterns that improve feedback and flow without making interfaces feel heavy or distracting.",
-      "tags": "JavaScript, CSS, UX"
+      "description": "Breaking down the exact structure, proof-over-claims principles, and visual decisions that make a developer portfolio resonate with engineering hiring managers.",
+      "tags": "Portfolio, UX Architecture, Career"
     },
     {
-      "title": "A Practical Learning Path for CSE Students",
+      "title": "Modern Full-Stack Architecture with Next.js & Supabase",
+      "date": "Feb 2026",
+      "readTime": "6 min read",
+      "description": "Practical patterns for building fast, mobile-first dashboards with server-rendered components, real-time databases, and role-based data security.",
+      "tags": "Next.js, Supabase, Full-Stack"
+    },
+    {
+      "title": "A Practical Roadmap for CSE Students: Balancing DSA & Projects",
       "date": "Jan 2026",
       "readTime": "7 min read",
-      "description": "A no-fluff roadmap to balance university courses with real project work and consistent skill growth.",
-      "tags": "Career, CSE, Projects"
+      "description": "A straightforward guide on how computer science undergraduates can balance rigorous academic courses, competitive problem-solving in C++, and building production software.",
+      "tags": "C++, Algorithms, DSA"
     }
   ],
   "skills": [
-    { "name": "C", "level": 78, "group": "Programming" },
-    { "name": "C++", "level": 76, "group": "Programming" },
-    { "name": "Java", "level": 65, "group": "Programming" },
-    { "name": "Python", "level": 70, "group": "Programming" },
-    { "name": "PHP", "level": 72, "group": "Web" },
-    { "name": "HTML", "level": 88, "group": "Web" },
-    { "name": "JavaScript", "level": 78, "group": "Web" },
-    { "name": "SQL", "level": 70, "group": "Database" },
-    { "name": "GitHub", "level": 75, "group": "Tools" },
-    { "name": "Web Projects", "level": 80, "group": "Practice" },
-    { "name": "Problem Solving", "level": 72, "group": "Practice" }
+    {
+      "name": "C / C++",
+      "group": "Languages",
+      "focus": "DSA & Problem Solving"
+    },
+    {
+      "name": "Python",
+      "group": "Languages",
+      "focus": "Scripting & Algorithms"
+    },
+    {
+      "name": "JavaScript (ES6+)",
+      "group": "Languages",
+      "focus": "Modern Full-Stack"
+    },
+    {
+      "name": "PHP",
+      "group": "Languages",
+      "focus": "Backend & Web Systems"
+    },
+    {
+      "name": "SQL",
+      "group": "Languages",
+      "focus": "Relational Data & Queries"
+    },
+    {
+      "name": "Next.js",
+      "group": "Frontend",
+      "focus": "App Router & SSR"
+    },
+    {
+      "name": "React",
+      "group": "Frontend",
+      "focus": "Component Architecture"
+    },
+    {
+      "name": "HTML5 & CSS3",
+      "group": "Frontend",
+      "focus": "Semantic & Responsive UI"
+    },
+    {
+      "name": "Tailwind CSS",
+      "group": "Frontend",
+      "focus": "Modern UI Styling"
+    },
+    {
+      "name": "Node.js & Express",
+      "group": "Backend",
+      "focus": "REST APIs & Middleware"
+    },
+    {
+      "name": "Supabase",
+      "group": "Backend",
+      "focus": "Auth & Realtime DB"
+    },
+    {
+      "name": "MySQL / PostgreSQL",
+      "group": "Backend",
+      "focus": "Schema & Relational Design"
+    },
+    {
+      "name": "Git & GitHub",
+      "group": "Tools",
+      "focus": "Version Control & CI"
+    },
+    {
+      "name": "VS Code",
+      "group": "Tools",
+      "focus": "Primary Dev Environment"
+    },
+    {
+      "name": "Vercel",
+      "group": "Tools",
+      "focus": "Deployment & Serverless API"
+    }
   ],
   "journey": [
     {
@@ -129,7 +193,7 @@
     {
       "year": "2024 - Present",
       "title": "Building Software Projects",
-      "description": "Working on web-based projects including smart city complaint management, digital library systems, and portfolio development."
+      "description": "Developing real-world platforms including the BrainRoot digital library, Next.js team collaboration dashboards, and full-stack web systems."
     }
   ]
 }

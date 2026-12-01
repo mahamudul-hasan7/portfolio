@@ -47,8 +47,6 @@
     /* Slightly reduce all text sizes for this page */
     html { font-size: 14px; }
   </style>
-    <!-- Preload background music so it is ready to play after user interaction -->
-    <link rel="preload" as="audio" href="assets/music/background.mp3" type="audio/mpeg">
 </head>
 <body>
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
@@ -107,8 +105,8 @@
   <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
   <section id="hero" class="hero-section">
     <div class="hero-content fade-in">
-      <span class="badge">CSE Student · Open to opportunities</span>
-      <h1 class="hero-title">Hi there! I'm <span class="highlight">Mahamudul Hasan</span>
+      <span class="badge hero-badge-beacon"><i class="beacon-dot"></i> CSE Student · Open to opportunities</span>
+      <h1 class="hero-title">Hi there! I'm <span class="hero-name-gradient">Mahamudul Hasan</span>
         <span class="hero-underline"></span>
       </h1>
       <h2><span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true">|</span></h2>
@@ -157,71 +155,106 @@
     </div>
   </section>
 
-  <!-- About Me Section -->
-  <section id="aboutme" class="section aboutme-section">
-    <div class="aboutme-container">
-      <div class="aboutme-img-col">
-        <div class="aboutme-img-wrap">
-          <img src="assets/images/profile/profile-01.jpg" alt="Mahamudul Hasan - Professional headshot" class="aboutme-img" loading="lazy" />
-          <div class="aboutme-badge aboutme-badge-top">
-            <span class="aboutme-badge-icon"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#00add8"/><ellipse cx="16" cy="16" rx="7" ry="7" fill="#fff"/><ellipse cx="16" cy="16" rx="3" ry="3" fill="#00add8"/></svg></span>
-            <span class="aboutme-badge-text"><b>Projects</b><br><span style="font-size:0.9em; font-weight:400;">Design + code shipped</span></span>
+    <!-- About Me Section -->
+  <section id="aboutme" class="section aboutme-clean-section">
+    <div class="about-container-clean fade-in">
+      
+      <!-- Left Column: Portrait & Live Meta -->
+      <div class="about-portrait-card">
+        <div class="portrait-image-wrapper">
+          <img src="assets/images/profile/profile-01.jpg" alt="Mahamudul Hasan - Software Engineer & CSE Student" class="portrait-img" loading="lazy" />
+          <div class="portrait-live-badge">
+            <span class="live-dot-beacon"></span>
+            <span>CSE @ UIU (2023 – 2028)</span>
           </div>
-          <div class="aboutme-badge aboutme-badge-bottom">
-            <span class="aboutme-badge-icon"><svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#3fff7f"/><path d="M8 22c4-4 12-4 16 0" stroke="#232b2d" stroke-width="2" fill="none"/></svg></span>
-            <span class="aboutme-badge-text"><b>CSE @ UIU</b><br><span style="font-size:0.9em; font-weight:400;">2023 - 2028</span></span>
+        </div>
+
+        <div class="portrait-meta-list">
+          <div class="meta-row">
+            <span class="meta-icon">📍</span>
+            <div class="meta-text">
+              <span class="meta-label">Location</span>
+              <span class="meta-val">Dhaka, Bangladesh</span>
+            </div>
           </div>
+          <div class="meta-row">
+            <span class="meta-icon">🎓</span>
+            <div class="meta-text">
+              <span class="meta-label">University</span>
+              <span class="meta-val">United International University</span>
+            </div>
+          </div>
+          <div class="meta-row">
+            <span class="meta-icon">💼</span>
+            <div class="meta-text">
+              <span class="meta-label">Availability</span>
+              <span class="meta-val">Open to Roles &amp; Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portrait-cv-wrap">
+          <a href="/resume" class="btn green-btn about-resume-btn">
+            <span>View Full CV / Resume</span>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
       </div>
-      <div class="aboutme-content-col">
-        <span class="aboutme-label">About Me</span>
-        <h2 class="aboutme-title">I Build Reliable Digital <span class="aboutme-green">Experiences</span></h2>
-        <p class="aboutme-desc">I am Mahamudul Hasan, a CSE student and builder who enjoys solving practical problems with clean, maintainable code. My work combines thoughtful UI, performance-aware development, and clear structure so products feel simple to use and easy to improve over time.</p>
-        <p class="aboutme-desc aboutme-desc-secondary">Outside classes, I spend time on project-based learning, system thinking, and refining development habits. I care about writing code that is not only functional but also readable, scalable, and team-friendly.</p>
 
-        <div class="aboutme-stats">
-          <div class="aboutme-stat-item"><span class="aboutme-stat-number">12+</span><span class="aboutme-stat-label">Projects Built</span></div>
-          <div class="aboutme-stat-item"><span class="aboutme-stat-number">200+</span><span class="aboutme-stat-label">Problem Solves</span></div>
-          <div class="aboutme-stat-item"><span class="aboutme-stat-number">3</span><span class="aboutme-stat-label">Active Learning Tracks</span></div>
+      <!-- Right Column: Narrative & Pillars -->
+      <div class="about-narrative-col">
+        <div class="about-eyebrow">
+          <span class="eyebrow-tag">ABOUT ME</span>
+          <span class="eyebrow-dot">·</span>
+          <span class="eyebrow-sub">Full-Stack Developer</span>
         </div>
 
-        <div class="aboutme-cards">
-          <div class="aboutme-card aboutme-card-frontend">
-            <span class="aboutme-card-icon aboutme-card-icon-frontend"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="10" fill="#3fff7f"/><rect x="8" y="9" width="16" height="10" rx="2" stroke="#0f1a14" stroke-width="2"/><path d="M13 23h6" stroke="#0f1a14" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <div>
-              <b>Frontend Development</b><br>
-              <span class="aboutme-card-desc">Responsive UI, interaction design, and component structure</span>
+        <h2 class="about-main-title">Turning Ideas into Scalable, <span class="gradient-text-green">High-Performance</span> Software</h2>
+
+        <p class="about-lead-text">
+          I am <strong>Mahamudul Hasan</strong>, a computer science student and software builder at <strong>United International University</strong>. I specialize in bridging clean frontend user experiences with resilient backend architectures using <strong>Next.js, React, Node.js, and relational SQL</strong>.
+        </p>
+
+        <p class="about-secondary-text">
+          Outside coursework, I dedicate my time to building production applications, exploring system architecture, and algorithmic problem solving. I focus on writing maintainable, readable, and scalable software built for real-world impact.
+        </p>
+
+        <!-- 3 Core Engineering Pillars -->
+        <div class="about-pillars-row">
+          <div class="pillar-box">
+            <div class="pillar-head">
+              <span class="pillar-emoji">⚡</span>
+              <h4>Full-Stack Web</h4>
             </div>
+            <p>Next.js 14, React, Node.js &amp; modern RESTful APIs</p>
           </div>
-          <div class="aboutme-card aboutme-card-core">
-            <span class="aboutme-card-icon aboutme-card-icon-core"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="10" fill="#4dd0ff"/><path d="M10 11h12M10 16h12M10 21h8" stroke="#0e1b24" stroke-width="2" stroke-linecap="round"/></svg></span>
-            <div>
-              <b>Core CS Foundation</b><br>
-              <span class="aboutme-card-desc">DSA, OOP, DBMS, and software engineering fundamentals</span>
+
+          <div class="pillar-box">
+            <div class="pillar-head">
+              <span class="pillar-emoji">💾</span>
+              <h4>Database &amp; Cloud</h4>
             </div>
+            <p>Relational SQL, Supabase Realtime &amp; Vercel deployment</p>
           </div>
-          <div class="aboutme-card aboutme-card-growth">
-            <span class="aboutme-card-icon aboutme-card-icon-growth"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="10" fill="#8affb7"/><path d="M9 21l5-5 4 4 5-6" stroke="#0f1a14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14h3v3" stroke="#0f1a14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div>
-              <b>Growth Mindset</b><br>
-              <span class="aboutme-card-desc">Continuous iteration, feedback loops, and fast adaptation</span>
+
+          <div class="pillar-box">
+            <div class="pillar-head">
+              <span class="pillar-emoji">🧩</span>
+              <h4>Algorithmic Logic</h4>
             </div>
+            <p>Data structures, OOP &amp; problem solving in C++</p>
           </div>
         </div>
 
-        <div class="aboutme-tags" aria-label="Areas of focus">
-          <span class="aboutme-tag">Web Development</span>
-          <span class="aboutme-tag">Clean Code</span>
-          <span class="aboutme-tag">Problem Solving</span>
-          <span class="aboutme-tag">Team Collaboration</span>
-        </div>
-
-        <blockquote class="aboutme-quote">"I believe strong software is built where clarity, curiosity, and consistency meet."</blockquote>
-        <div class="aboutme-actions">
-          <a href="#projects" class="btn green-btn">See My Work</a>
-          <a href="#journey" class="aboutme-timeline-link">View my timeline</a>
+        <!-- Focus Tags -->
+        <div class="about-tags-row">
+          <span class="atag">Clean Architecture</span>
+          <span class="atag">Relational Database Design</span>
+          <span class="atag">Performance-First UX</span>
+          <span class="atag">Git &amp; CI/CD Habits</span>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -272,325 +305,412 @@
     </div>
   </section>
 
-  <section id="projects" class="section">
-    <h2 class="fade-in">Featured Projects</h2>
-    <p class="section-lead fade-in">Real builds where I focused on usability, clean architecture, and outcomes that can be measured.</p>
-    <div class="project-section-meta fade-in">
-      <span>3 spotlight projects</span>
-      <span>Product + engineering mindset</span>
-      <span>Built with iteration and feedback</span>
+      <section id="projects" class="section">
+    <div class="section-header-wrap fade-in">
+      <div class="section-badge">PORTFOLIO SPOTLIGHT</div>
+      <h2 class="section-heading">Featured Projects</h2>
+      <p class="section-lead">Production applications, full-stack systems, and open-source architectures built with modern engineering standards.</p>
     </div>
-    <div class="projects-list fade-in">
 
-      <!-- Project 01: Portfolio Website -->
-      <article class="card project-card" data-tone="emerald">
-        <div class="project-banner project-banner-emerald">
-          <div class="project-banner-icons">
-            <span class="pbi pbi-html">HTML</span>
-            <span class="pbi pbi-css">CSS</span>
-            <span class="pbi pbi-js">JavaScript</span>
+    <!-- Category Filter Tabs -->
+    <div class="projects-tabs fade-in" role="tablist" aria-label="Project Categories">
+      <button type="button" class="proj-tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (3)</button>
+      <button type="button" class="proj-tab-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack Web</button>
+      <button type="button" class="proj-tab-btn" data-filter="nextjs" role="tab" aria-selected="false">Next.js &amp; Supabase</button>
+      <button type="button" class="proj-tab-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; SQL</button>
+    </div>
+
+    <div class="projects-grid-modern fade-in">
+
+      <!-- Project 01: BrainRoot Digital Library -->
+      <article class="proj-card-v3 proj-tone-emerald" data-category="fullstack">
+        <!-- Browser Window Mockup Top -->
+        <div class="proj-browser-bar">
+          <div class="proj-window-dots">
+            <span class="pdot dot-red"></span>
+            <span class="pdot dot-yellow"></span>
+            <span class="pdot dot-green"></span>
           </div>
-          <div class="project-banner-bottom">
-            <span class="project-number">#01</span>
-            <span class="project-card-status status-live">● Live</span>
+          <div class="proj-url-bar">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+            <span>library-mahamud.vercel.app</span>
+          </div>
+          <span class="proj-live-indicator"><i class="live-pulse"></i> LIVE</span>
+        </div>
+
+        <!-- Project Hero Graphic Area -->
+        <div class="proj-visual-banner proj-vis-emerald">
+          <div class="proj-visual-content">
+            <div class="proj-vis-icon">📚</div>
+            <div class="proj-vis-text">
+              <span class="proj-vis-heading">Digital Library &amp; Reader Portal</span>
+              <span class="proj-vis-sub">Catalog · Wishlists · Reading Tracker · Member Accounts</span>
+            </div>
+          </div>
+          <div class="proj-metrics-row">
+            <div class="pmetric"><strong>300+</strong><span>Books</span></div>
+            <div class="pmetric"><strong>100%</strong><span>Responsive</span></div>
+            <div class="pmetric"><strong>SQL</strong><span>Storage</span></div>
           </div>
         </div>
-        <div class="project-content">
-          <p class="project-kicker">Frontend Engineering · 2026</p>
-          <h3>Smart City Complaint Management System</h3>
-          <p class="project-desc">A complaint management system with frontend and backend modules, database SQL files, ERD/schema assets, and civic issue workflow structure.</p>
-          <div class="tech-badges">
-            <span class="badge-tech">HTML</span>
-            <span class="badge-tech">CSS</span>
-            <span class="badge-tech">JavaScript</span>
+
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>FULL-STACK WEB APP</span>
+            <span class="proj-year-tag">2026</span>
           </div>
-          <div class="project-links">
-            <a href="https://smart-city-mahamud.vercel.app/" class="project-link project-link-live" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Live Preview
-            </a>
-            <a href="https://github.com/mahamudul-hasan7/smart_city" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-              Source Code
-            </a>
+          <h3 class="proj-title-v3">BrainRoot Digital Library</h3>
+          <p class="proj-desc-v3">A comprehensive web platform featuring catalog exploration, personalized user bookshelves, real-time reading progress, wishlists, and seamless book review management.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">JavaScript</span>
+            <span class="ptech-pill">SQL</span>
+            <span class="ptech-pill">HTML5 / CSS3</span>
+            <span class="ptech-pill">Web APIs</span>
+            <span class="ptech-pill">Vercel</span>
           </div>
-          <button type="button" class="project-read-more" aria-expanded="false" aria-controls="project-more-1">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-          <div id="project-more-1" class="project-more-content" hidden>
-            <div class="project-proof-grid">
-              <div class="project-proof"><span>95+</span>Lighthouse Score</div>
-              <div class="project-proof"><span>100%</span>Responsive</div>
-              <div class="project-proof"><span>8+</span>Sections Built</div>
-            </div>
-            <ul class="project-highlights">
-              <li>Recruiter-optimized: story → proof → contact flow</li>
-              <li>Reusable section patterns for fast content updates</li>
-              <li>Clean animations without sacrificing readability</li>
-            </ul>
-            <div class="project-meta-row">
-              <span class="project-meta-chip">Status: Live</span>
-              <span class="project-meta-chip">Role: Design + Dev</span>
-            </div>
+
+          <ul class="proj-feature-bullets">
+            <li>Dynamic book catalog with instant search, category filters, and live reader previews</li>
+            <li>Member accounts with saved reading status, ratings, and organized personal wishlists</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://library-mahamud.vercel.app" class="pbtn pbtn-primary pbtn-emerald" target="_blank" rel="noopener noreferrer">
+              <span>Live Preview</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/mahamudul-hasan7/BrainRoot-Library" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
           </div>
         </div>
       </article>
 
-      <!-- Project 02: Blog Platform -->
-      <article class="card project-card" data-tone="cyan">
-        <div class="project-banner project-banner-cyan">
-          <div class="project-banner-icons">
-            <span class="pbi pbi-react">React</span>
-            <span class="pbi pbi-node">Node.js</span>
-            <span class="pbi pbi-mongo">MongoDB</span>
+      <!-- Project 02: FYDP Project & Team Portal -->
+      <article class="card proj-card-v3 proj-tone-cyan" data-category="nextjs">
+        <!-- Browser Window Mockup Top -->
+        <div class="proj-browser-bar">
+          <div class="proj-window-dots">
+            <span class="pdot dot-red"></span>
+            <span class="pdot dot-yellow"></span>
+            <span class="pdot dot-green"></span>
           </div>
-          <div class="project-banner-bottom">
-            <span class="project-number">#02</span>
-            <span class="project-card-status status-ongoing">◉ Ongoing</span>
+          <div class="proj-url-bar">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+            <span>fydpinfo.vercel.app</span>
+          </div>
+          <span class="proj-live-indicator"><i class="live-pulse"></i> LIVE</span>
+        </div>
+
+        <!-- Project Hero Graphic Area -->
+        <div class="proj-visual-banner proj-vis-cyan">
+          <div class="proj-visual-content">
+            <div class="proj-vis-icon">⚡</div>
+            <div class="proj-vis-text">
+              <span class="proj-vis-heading">FYDP Team &amp; Milestone Portal</span>
+              <span class="proj-vis-sub">Next.js 14 · Supabase Database · Mobile-First UI</span>
+            </div>
+          </div>
+          <div class="proj-metrics-row">
+            <div class="pmetric"><strong>Next.js 14</strong><span>App Router</span></div>
+            <div class="pmetric"><strong>Realtime</strong><span>Supabase</span></div>
+            <div class="pmetric"><strong>Tailwind</strong><span>Design</span></div>
           </div>
         </div>
-        <div class="project-content">
-          <p class="project-kicker">Full-Stack Product · Ongoing</p>
-          <h3>Digital Library Platform</h3>
-          <p class="project-desc">A digital library platform with authentication, collections, explore, login, profile, reader, register, wishlist, API client, and database files.</p>
-          <div class="tech-badges">
-            <span class="badge-tech">React</span>
-            <span class="badge-tech">Node.js</span>
-            <span class="badge-tech">MongoDB</span>
+
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>NEXT.JS + SUPABASE SYSTEM</span>
+            <span class="proj-year-tag">2026</span>
           </div>
-          <div class="project-links">
-            <button type="button" class="project-link project-link-live project-open-more" data-target="project-more-2">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              View Details
-            </button>
-            <a href="https://github.com/mahamudul-hasan7/BrainRoot-Library" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-              Source Code
+          <h3 class="proj-title-v3">FYDP Project &amp; Team Portal</h3>
+          <p class="proj-desc-v3">A mobile-first team collaboration and project info portal built for FYDP milestone management with live Supabase database integration and responsive dashboards.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">Next.js 14</span>
+            <span class="ptech-pill">React</span>
+            <span class="ptech-pill">Supabase</span>
+            <span class="ptech-pill">Tailwind CSS</span>
+            <span class="ptech-pill">TypeScript / JS</span>
+          </div>
+
+          <ul class="proj-feature-bullets">
+            <li>Next.js App Router with server-rendered components for instantaneous page loads</li>
+            <li>Live Supabase schema integration with Row Level Security for structured team rosters</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://fydpinfo.vercel.app" class="pbtn pbtn-primary pbtn-cyan" target="_blank" rel="noopener noreferrer">
+              <span>Live Preview</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-          </div>
-          <button type="button" class="project-read-more" aria-expanded="false" aria-controls="project-more-2">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-          <div id="project-more-2" class="project-more-content" hidden>
-            <div class="project-proof-grid">
-              <div class="project-proof"><span>3x</span>Faster Discovery</div>
-              <div class="project-proof"><span>Tag + Search</span>Filtering</div>
-              <div class="project-proof"><span>Markdown</span>Workflow</div>
-            </div>
-            <ul class="project-highlights">
-              <li>Post lifecycle from draft to publish with clean data flow</li>
-              <li>Content discovery via tags and full-text search</li>
-              <li>Architecture designed for growth and maintainability</li>
-            </ul>
-            <div class="project-meta-row">
-              <span class="project-meta-chip">Status: In Progress</span>
-              <span class="project-meta-chip">Focus: Backend + UX</span>
-            </div>
+            <a href="https://github.com/mahamudul-hasan7/FYDP-Project-info-and-management-website" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
           </div>
         </div>
       </article>
 
-      <!-- Project 03: University Dashboard -->
-      <article class="card project-card" data-tone="amber">
-        <div class="project-banner project-banner-amber">
-          <div class="project-banner-icons">
-            <span class="pbi pbi-figma">Figma</span>
-            <span class="pbi pbi-html">HTML</span>
-            <span class="pbi pbi-css">CSS</span>
+      <!-- Project 03: E-Commerce Market Platform -->
+      <article class="card proj-card-v3 proj-tone-amber" data-category="backend">
+        <!-- Browser Window Mockup Top -->
+        <div class="proj-browser-bar">
+          <div class="proj-window-dots">
+            <span class="pdot dot-red"></span>
+            <span class="pdot dot-yellow"></span>
+            <span class="pdot dot-green"></span>
           </div>
-          <div class="project-banner-bottom">
-            <span class="project-number">#03</span>
-            <span class="project-card-status status-concept">◈ Concept</span>
+          <div class="proj-url-bar">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm-2 6V6a2 2 0 114 0v2H8z" fill="currentColor"/></svg>
+            <span>github.com/.../e-commerce-market</span>
+          </div>
+          <span class="proj-arch-indicator">◈ ARCHITECTURE</span>
+        </div>
+
+        <!-- Project Hero Graphic Area -->
+        <div class="proj-visual-banner proj-vis-amber">
+          <div class="proj-visual-content">
+            <div class="proj-vis-icon">🛒</div>
+            <div class="proj-vis-text">
+              <span class="proj-vis-heading">E-Commerce Multi-Tier Engine</span>
+              <span class="proj-vis-sub">Node.js · Relational SQL · Secure REST API</span>
+            </div>
+          </div>
+          <div class="proj-metrics-row">
+            <div class="pmetric"><strong>Node.js</strong><span>Backend</span></div>
+            <div class="pmetric"><strong>SQL</strong><span>Schema</span></div>
+            <div class="pmetric"><strong>REST</strong><span>APIs</span></div>
           </div>
         </div>
-        <div class="project-content">
-          <p class="project-kicker">UX + Product Thinking · 2025</p>
-          <h3>Personal Portfolio Website</h3>
-          <p class="project-desc">A production static portfolio with resume, project, blog, gallery, contact, and content-driven sections.</p>
-          <div class="tech-badges">
-            <span class="badge-tech">Figma</span>
-            <span class="badge-tech">HTML</span>
-            <span class="badge-tech">CSS</span>
+
+        <!-- Project Body -->
+        <div class="proj-body-v3">
+          <div class="proj-kicker-v3">
+            <span>BACKEND &amp; SYSTEM ARCHITECTURE</span>
+            <span class="proj-year-tag">2026</span>
           </div>
-          <div class="project-links">
-            <button type="button" class="project-link project-link-live project-open-more" data-target="project-more-3">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              View Details
-            </button>
-            <a href="https://github.com/mahamudul-hasan7/portfolio" class="project-link project-link-code" target="_blank" rel="noopener noreferrer">
-              <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
-              Source Code
+          <h3 class="proj-title-v3">E-Commerce Market Platform</h3>
+          <p class="proj-desc-v3">A structured multi-tier e-commerce architecture designed for customer storefronts, role-based admin inventory management, cart workflows, and secure payment handling.</p>
+          
+          <div class="proj-tech-stack">
+            <span class="ptech-pill">Node.js</span>
+            <span class="ptech-pill">Express</span>
+            <span class="ptech-pill">SQL</span>
+            <span class="ptech-pill">REST APIs</span>
+            <span class="ptech-pill">Security</span>
+          </div>
+
+          <ul class="proj-feature-bullets">
+            <li>Clean multi-tier separation between storefront client, admin back-office, and API layer</li>
+            <li>Normalized SQL database model for products, orders, authentication, and inventory</li>
+          </ul>
+
+          <div class="proj-actions-v3">
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" class="pbtn pbtn-primary pbtn-amber" target="_blank" rel="noopener noreferrer">
+              <span>Architecture Specs</span>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-          </div>
-          <button type="button" class="project-read-more" aria-expanded="false" aria-controls="project-more-3">Details <span class="rmr-arrow" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-          <div id="project-more-3" class="project-more-content" hidden>
-            <div class="project-proof-grid">
-              <div class="project-proof"><span>Single View</span>Tasks + Deadlines</div>
-              <div class="project-proof"><span>Low Friction</span>Info Flow</div>
-              <div class="project-proof"><span>Scalable</span>Components</div>
-            </div>
-            <ul class="project-highlights">
-              <li>Visual hierarchy optimized for quick student decisions</li>
-              <li>Card-based system for scalable dashboard components</li>
-              <li>Concept aligned with real academic workflows</li>
-            </ul>
-            <div class="project-meta-row">
-              <span class="project-meta-chip">Status: Concept</span>
-              <span class="project-meta-chip">Goal: UX Research</span>
-            </div>
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" class="pbtn pbtn-secondary" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 00-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.82 1.23.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.97 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.16 0 3.09-1.87 3.77-3.66 3.97.29.25.54.74.54 1.49l-.01 2.21c0 .21.14.46.55.38A8 8 0 0010 2z"/></svg>
+              <span>GitHub Code</span>
+            </a>
           </div>
         </div>
       </article>
 
     </div>
-    <div class="projects-cta fade-in">
-      <a href="/projects" class="btn dark-btn projects-view-all">View All Projects <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="vertical-align:middle;margin-left:0.25em"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    
+    <div class="projects-cta fade-in" style="margin-top: 2.8rem; text-align: center;">
+      <a href="/projects" class="btn dark-btn projects-view-all">View All Projects &amp; Demos <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="vertical-align:middle;margin-left:0.25em"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
-  <section id="blogs" class="section">
-    <h2 class="fade-in">Latest Blogs</h2>
-    <p class="section-lead fade-in">Short reads on web development, clean code, and practical lessons from building projects.</p>
-    <div class="blogs-list fade-in">
-      <article class="card blog-card">
-        <img src="assets/images/profile/profile-04.jpg" alt="Blog: How to Build a Portfolio" class="project-thumb" loading="lazy" />
-        <div class="blog-content-wrap">
-          <div class="blog-meta">Published Mar 2026 · 6 min read</div>
-          <h3>How to Build a Portfolio That Feels Professional</h3>
-          <p class="project-desc">A practical guide to structure, storytelling, and visual decisions that make a developer portfolio stand out.</p>
-          <div class="tech-badges">
-            <span class="badge-tech" title="HTML5">HTML</span>
-            <span class="badge-tech" title="CSS3">CSS</span>
-            <span class="badge-tech" title="JavaScript">JavaScript</span>
-          </div>
-          <a href="/blogs" class="blog-read-link">Read Article</a>
-        </div>
-      </article>
-
-      <article class="card blog-card">
-        <img src="assets/images/profile/profile-01.jpg" alt="Blog: JavaScript Animation Tricks" class="project-thumb" loading="lazy" />
-        <div class="blog-content-wrap">
-          <div class="blog-meta">Published Feb 2026 · 5 min read</div>
-          <h3>JavaScript Animation Tricks for Smoother UI</h3>
-          <p class="project-desc">Learn animation patterns that improve feedback and flow without making interfaces feel heavy or distracting.</p>
-          <div class="tech-badges">
-            <span class="badge-tech" title="JavaScript">JavaScript</span>
-            <span class="badge-tech" title="CSS3">CSS</span>
-            <span class="badge-tech" title="UX">UX</span>
-          </div>
-          <a href="/blogs" class="blog-read-link">Read Article</a>
-        </div>
-      </article>
-
-      <article class="card blog-card">
-        <img src="assets/images/profile/profile-02.jpg" alt="Blog: Learning Path for CSE Students" class="project-thumb" loading="lazy" />
-        <div class="blog-content-wrap">
-          <div class="blog-meta">Published Jan 2026 · 7 min read</div>
-          <h3>A Practical Learning Path for CSE Students</h3>
-          <p class="project-desc">A no-fluff roadmap to balance university courses with real project work and consistent skill growth.</p>
-          <div class="tech-badges">
-            <span class="badge-tech" title="Career">Career</span>
-            <span class="badge-tech" title="DSA">DSA</span>
-            <span class="badge-tech" title="Projects">Projects</span>
-          </div>
-          <a href="/blogs" class="blog-read-link">Read Article</a>
-        </div>
-      </article>
+  <!-- Technical Skills & Stack Section -->
+  <section id="skills" class="section skills-bento-section">
+    <div class="section-header-modern fade-in">
+      <div class="section-badge">TECH STACK &amp; CAPABILITIES</div>
+      <h2>Core Technical Skills</h2>
+      <p class="section-lead">Languages, frameworks, databases, and workflow tools I use to design, build, and ship software.</p>
     </div>
 
-    <h2 class="fade-in">Skills</h2>
-    <p class="section-lead fade-in">Core technologies I use regularly, plus tools I am actively improving through real projects.</p>
-    <div class="skills-wrapper fade-in">
-      <div class="skills-ring-section">
-
-        <div class="skill-cat-row">
-          <div class="skill-cat-tag tag-frontend"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="#3fff7f"/></svg> Frontend</div>
-          <div class="skill-rings-list">
-            <div class="skill-ring-card" data-years="3 yrs" style="--sk-delay:0.05s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="95" data-color="#e44d26"/></svg><div class="srg-center"><span style="color:#e46a48">HT</span></div></div>
-              <div class="srg-meta"><span class="srg-name">HTML</span><span class="srg-pct" style="color:#e46a48">95%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="3 yrs" style="--sk-delay:0.12s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="90" data-color="#4d7ef5"/></svg><div class="srg-center"><span style="color:#7095f7">CS</span></div></div>
-              <div class="srg-meta"><span class="srg-name">CSS</span><span class="srg-pct" style="color:#7095f7">90%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="2 yrs" style="--sk-delay:0.19s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="85" data-color="#e6ce00"/></svg><div class="srg-center"><span style="color:#e6ce00">JS</span></div></div>
-              <div class="srg-meta"><span class="srg-name">JavaScript</span><span class="srg-pct" style="color:#e6ce00">85%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="1.5 yrs" style="--sk-delay:0.26s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="80" data-color="#61dafb"/></svg><div class="srg-center"><span style="color:#61dafb">RE</span></div></div>
-              <div class="srg-meta"><span class="srg-name">React</span><span class="srg-pct" style="color:#61dafb">80%</span></div>
-            </div>
+    <div class="skills-bento-grid fade-in">
+      <div class="skill-bento-card">
+        <div class="skill-bento-head">
+          <span class="skill-bento-icon" aria-hidden="true">⌘</span>
+          <div>
+            <h3>Languages</h3>
+            <p>Core programming &amp; DSA</p>
           </div>
         </div>
-
-        <div class="skill-cat-row">
-          <div class="skill-cat-tag tag-backend"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="#63b3ff"/></svg> Backend &amp; Core</div>
-          <div class="skill-rings-list">
-            <div class="skill-ring-card" data-years="1.5 yrs" style="--sk-delay:0.05s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="75" data-color="#4db860"/></svg><div class="srg-center"><span style="color:#4db860">ND</span></div></div>
-              <div class="srg-meta"><span class="srg-name">Node.js</span><span class="srg-pct" style="color:#4db860">75%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="1 yr" style="--sk-delay:0.12s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="70" data-color="#57c464"/></svg><div class="srg-center"><span style="color:#69c975">MG</span></div></div>
-              <div class="srg-meta"><span class="srg-name">MongoDB</span><span class="srg-pct" style="color:#69c975">70%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="3 yrs" style="--sk-delay:0.19s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="80" data-color="#4d9fd4"/></svg><div class="srg-center"><span style="color:#4d9fd4">C+</span></div></div>
-              <div class="srg-meta"><span class="srg-name">C / C++</span><span class="srg-pct" style="color:#4d9fd4">80%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="2 yrs" style="--sk-delay:0.26s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="72" data-color="#69aad6"/></svg><div class="srg-center"><span style="color:#69aad6">PY</span></div></div>
-              <div class="srg-meta"><span class="srg-name">Python</span><span class="srg-pct" style="color:#69aad6">72%</span></div>
-            </div>
-          </div>
+        <div class="skill-bento-pills">
+          <span class="skill-bento-pill">C / C++</span>
+          <span class="skill-bento-pill">Python</span>
+          <span class="skill-bento-pill">JavaScript (ES6+)</span>
+          <span class="skill-bento-pill">PHP</span>
+          <span class="skill-bento-pill">SQL</span>
         </div>
-
-        <div class="skill-cat-row">
-          <div class="skill-cat-tag tag-tools"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4" fill="#ffb93f"/></svg> Tools</div>
-          <div class="skill-rings-list">
-            <div class="skill-ring-card" data-years="2.5 yrs" style="--sk-delay:0.05s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="85" data-color="#f05033"/></svg><div class="srg-center"><span style="color:#f05033">GT</span></div></div>
-              <div class="srg-meta"><span class="srg-name">Git</span><span class="srg-pct" style="color:#f05033">85%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="1.5 yrs" style="--sk-delay:0.12s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="75" data-color="#a259ff"/></svg><div class="srg-center"><span style="color:#a259ff">FG</span></div></div>
-              <div class="srg-meta"><span class="srg-name">Figma</span><span class="srg-pct" style="color:#a259ff">75%</span></div>
-            </div>
-            <div class="skill-ring-card" data-years="3 yrs" style="--sk-delay:0.19s">
-              <div class="skill-ring-wrap"><svg class="srg-svg" viewBox="0 0 80 80" aria-hidden="true"><circle class="srg-track" cx="40" cy="40" r="28"/><circle class="srg-fill" cx="40" cy="40" r="28" data-pct="82" data-color="#007acc"/></svg><div class="srg-center"><span style="color:#4fb0e8">VS</span></div></div>
-              <div class="srg-meta"><span class="srg-name">VS Code</span><span class="srg-pct" style="color:#4fb0e8">82%</span></div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <aside class="skills-side-panel">
-        <div class="skills-stats-grid">
-          <div class="skill-stat-box">
-            <div class="skill-stat-top"><span class="skill-stat-num" data-target="12">0</span><span class="skill-stat-suffix">+</span></div>
-            <span class="skill-stat-label">Projects Built</span>
-          </div>
-          <div class="skill-stat-box">
-            <div class="skill-stat-top"><span class="skill-stat-num" data-target="200">0</span><span class="skill-stat-suffix">+</span></div>
-            <span class="skill-stat-label">Problems Solved</span>
-          </div>
-          <div class="skill-stat-box">
-            <div class="skill-stat-top"><span class="skill-stat-num" data-target="11">0</span></div>
-            <span class="skill-stat-label">Technologies</span>
-          </div>
-          <div class="skill-stat-box">
-            <div class="skill-stat-top"><span class="skill-stat-num" data-target="3">0</span></div>
-            <span class="skill-stat-label">Learning Tracks</span>
+      <div class="skill-bento-card">
+        <div class="skill-bento-head">
+          <span class="skill-bento-icon" aria-hidden="true">✦</span>
+          <div>
+            <h3>Frontend</h3>
+            <p>Responsive UI &amp; SSR apps</p>
           </div>
         </div>
-        <div class="skills-focus-block">
-          <h4>Current Focus</h4>
-          <ul>
-            <li>Building full-stack features with React &amp; Node.js</li>
-            <li>Improving API design and data modeling habits</li>
-            <li>Practicing clean architecture and reusable UI</li>
-          </ul>
+        <div class="skill-bento-pills">
+          <span class="skill-bento-pill">Next.js</span>
+          <span class="skill-bento-pill">React</span>
+          <span class="skill-bento-pill">HTML5 &amp; CSS3</span>
+          <span class="skill-bento-pill">Tailwind CSS</span>
         </div>
-      </aside>
+      </div>
+
+      <div class="skill-bento-card">
+        <div class="skill-bento-head">
+          <span class="skill-bento-icon" aria-hidden="true">⛁</span>
+          <div>
+            <h3>Backend &amp; Database</h3>
+            <p>APIs, auth &amp; data modeling</p>
+          </div>
+        </div>
+        <div class="skill-bento-pills">
+          <span class="skill-bento-pill">Node.js &amp; Express</span>
+          <span class="skill-bento-pill">Supabase</span>
+          <span class="skill-bento-pill">MySQL / PostgreSQL</span>
+          <span class="skill-bento-pill">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="skill-bento-card">
+        <div class="skill-bento-head">
+          <span class="skill-bento-icon" aria-hidden="true">⚙</span>
+          <div>
+            <h3>Tools &amp; Workflow</h3>
+            <p>Version control &amp; deployment</p>
+          </div>
+        </div>
+        <div class="skill-bento-pills">
+          <span class="skill-bento-pill">Git &amp; GitHub</span>
+          <span class="skill-bento-pill">VS Code</span>
+          <span class="skill-bento-pill">Vercel</span>
+          <span class="skill-bento-pill">CI Checks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-cta fade-in" style="margin-top: 1.8rem; text-align: center;">
+      <a href="/resume" class="btn dark-btn projects-view-all">Explore Full CV &amp; Coursework <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="vertical-align:middle;margin-left:0.25em"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+      <section id="blogs" class="section">
+    <h2 class="fade-in">Latest Blogs</h2>
+    <p class="section-lead fade-in">Technical articles, software architecture decisions, and practical lessons from building real platforms.</p>
+    <div class="blogs-list fade-in">
+      
+      <!-- Article 1: Portfolio Architecture -->
+      <article class="card blog-card blog-card-green" data-tone="emerald">
+        <div class="blog-card-banner blog-card-banner-green">
+          <div class="blog-card-badges">
+            <span class="blog-pill-tag">Portfolio</span>
+            <span class="blog-pill-tag">Engineering</span>
+          </div>
+          <span class="blog-card-readtime">5 MIN READ</span>
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-meta">
+            <span class="blog-meta-date">March 2026</span>
+            <span class="blog-meta-dot">·</span>
+            <span class="blog-meta-topic">Career &amp; Frontend</span>
+          </div>
+          <h3>How to Build a Developer Portfolio That Gets You Hired</h3>
+          <p class="project-desc">Breaking down the exact structure, proof-over-claims principles, and visual decisions that make a developer portfolio resonate with engineering hiring managers.</p>
+          <div class="tech-badges">
+            <span class="badge-tech">Portfolio</span>
+            <span class="badge-tech">UX Architecture</span>
+            <span class="badge-tech">Career</span>
+          </div>
+          <div class="blog-card-footer">
+            <a href="/blogs" class="blog-read-action">
+              <span>Read Full Article</span>
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2: Next.js & Supabase -->
+      <article class="card blog-card blog-card-blue" data-tone="cyan">
+        <div class="blog-card-banner blog-card-banner-blue">
+          <div class="blog-card-badges">
+            <span class="blog-pill-tag">Next.js 14</span>
+            <span class="blog-pill-tag">Supabase</span>
+          </div>
+          <span class="blog-card-readtime">6 MIN READ</span>
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-meta">
+            <span class="blog-meta-date">February 2026</span>
+            <span class="blog-meta-dot">·</span>
+            <span class="blog-meta-topic">Full-Stack &amp; DB</span>
+          </div>
+          <h3>Modern Full-Stack Architecture with Next.js &amp; Supabase</h3>
+          <p class="project-desc">Practical patterns for building fast, mobile-first dashboards with server-rendered components, real-time databases, and role-based data security.</p>
+          <div class="tech-badges">
+            <span class="badge-tech">Next.js</span>
+            <span class="badge-tech">Supabase</span>
+            <span class="badge-tech">Full-Stack</span>
+          </div>
+          <div class="blog-card-footer">
+            <a href="/blogs" class="blog-read-action">
+              <span>Read Full Article</span>
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3: DSA Roadmap -->
+      <article class="card blog-card blog-card-amber" data-tone="amber">
+        <div class="blog-card-banner blog-card-banner-amber">
+          <div class="blog-card-badges">
+            <span class="blog-pill-tag">C++ STL</span>
+            <span class="blog-pill-tag">Algorithms</span>
+          </div>
+          <span class="blog-card-readtime">7 MIN READ</span>
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-meta">
+            <span class="blog-meta-date">January 2026</span>
+            <span class="blog-meta-dot">·</span>
+            <span class="blog-meta-topic">DSA &amp; Academics</span>
+          </div>
+          <h3>A Practical Roadmap for CSE Students: Balancing DSA &amp; Projects</h3>
+          <p class="project-desc">A straightforward guide on how computer science undergraduates can balance rigorous academic courses, competitive problem-solving in C++, and building production software.</p>
+          <div class="tech-badges">
+            <span class="badge-tech">C++</span>
+            <span class="badge-tech">Algorithms</span>
+            <span class="badge-tech">DSA</span>
+          </div>
+          <div class="blog-card-footer">
+            <a href="/blogs" class="blog-read-action">
+              <span>Read Full Article</span>
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="blogs-cta fade-in" style="margin-top: 2.2rem; text-align: center;">
+      <a href="/blogs" class="btn dark-btn projects-view-all">View All Articles <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="vertical-align:middle;margin-left:0.25em"><path d="M5 10h10M13 7l3 3-3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
@@ -601,25 +721,33 @@
       <div class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <span class="timeline-year">2023</span>
+          <span class="timeline-year">2020</span>
+          <h3>Completed SSC in Science</h3>
+          <p>Completed SSC from Gobindaganj Government High School under the Dinajpur Education Board.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2022</span>
+          <h3>Completed HSC in Science</h3>
+          <p>Completed HSC from Karatoa Multimedia School and College under the Rajshahi Education Board with GPA 5.00.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">Fall 2023</span>
           <h3>Started CSE at UIU</h3>
-          <p>Began B.Sc. in Computer Science & Engineering at United International University.</p>
+          <p>Began B.Sc. in Computer Science and Engineering at United International University.</p>
         </div>
       </div>
       <div class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <span class="timeline-year">2023 – 2025</span>
-          <h3>Building foundations</h3>
-          <p>Data Structures, Algorithms, OOP, Web Technologies, and side projects.</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <span class="timeline-year">2025 – Present</span>
-          <h3>Projects & growth</h3>
-          <p>Portfolio, web projects, and exploring internships and research opportunities.</p>
+          <span class="timeline-year">2024 - Present</span>
+          <h3>Building Software Projects</h3>
+          <p>Developing real-world platforms including the BrainRoot digital library, Next.js team collaboration dashboards, and full-stack web systems.</p>
         </div>
       </div>
     </div>
@@ -674,30 +802,13 @@
       </div>
     </div>
   </footer>
-  <!-- Time + Music cluster -->
-  <div class="player-cluster">
-    <div class="dhaka-time-widget" title="Current time in Dhaka, Bangladesh">
+  <!-- Time Widget -->
+  <div class="time-floating-widget" title="Current time in Dhaka, Bangladesh">
+    <div class="dhaka-time-widget">
       <span id="dhakaTime" class="dhaka-time" aria-live="polite"></span>
       <span class="dhaka-label">Dhaka</span>
     </div>
-  <div class="music-player" id="musicPlayer" title="Background Music">
-    <audio id="bgMusic" preload="auto"></audio>
-    <button class="music-btn" id="musicBtn" aria-label="Play background music" aria-pressed="false">
-      <span class="music-icon music-icon-play">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </span>
-      <span class="music-icon music-icon-pause" style="display:none">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-      </span>
-      <span class="music-bars" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </span>
-    </button>
-    <span class="music-label">Music</span>
   </div>
-  </div><!-- /.player-cluster -->
-
-  <div id="skTooltip" class="sk-tooltip" aria-hidden="true"></div>
 
   <!-- Back to top button -->
   <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>

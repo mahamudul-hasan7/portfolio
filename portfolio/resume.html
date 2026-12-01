@@ -32,13 +32,13 @@
     .resume-section { margin-top: 1.75rem; }
     .resume-section h2 { margin: 0 0 0.85rem; padding-bottom: 0.4rem; border-bottom: 2px solid #3fff7f44; color: #3fff7f; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .resume-section p { margin: 0; color: #c7cdce; font-size: 0.95rem; line-height: 1.65; }
-    .resume-item { margin-bottom: 1.05rem; }
+    .resume-item { margin-bottom: 1.25rem; }
     .resume-item:last-child { margin-bottom: 0; }
     .resume-item h3 { margin: 0 0 0.25rem; color: #fff; font-size: 1rem; line-height: 1.45; }
     .resume-item .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.25rem; color: #3fff7f; font-size: 0.88rem; }
     .skills-list, .project-points { margin: 0; padding-left: 1.2rem; color: #c7cdce; font-size: 0.94rem; line-height: 1.65; }
-    .skills-list li + li, .project-points li + li { margin-top: 0.3rem; }
-    .project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: 0.4rem; font-size: 0.88rem; font-weight: 600; }
+    .skills-list li + li, .project-points li + li { margin-top: 0.35rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: 0.45rem; font-size: 0.88rem; font-weight: 600; }
     .language-list { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0; padding: 0; list-style: none; color: #c7cdce; font-size: 0.94rem; }
     .language-list strong { color: #fff; }
 
@@ -66,6 +66,7 @@
   </style>
 </head>
 <body>
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
   <main class="resume-page">
     <nav class="resume-nav" aria-label="CV actions">
       <a class="back-link" href="/">&larr; Back to Portfolio</a>
@@ -93,7 +94,7 @@
 
       <section class="resume-section">
         <h2>Professional Summary</h2>
-        <p>CSE undergraduate with hands-on experience developing full-stack web applications and implementing graph algorithms in Java. Working knowledge of C, C++, Java, Python, JavaScript, PHP, and SQL, with a focus on maintainable software, database-backed systems, and structured problem solving. Seeking opportunities to grow in software engineering while continuing to explore game development.</p>
+        <p>Computer Science &amp; Engineering undergraduate at United International University with hands-on experience building full-stack web platforms using Next.js, React, Node.js, and Supabase. Solid foundation in C++, Python, JavaScript, and relational databases (MySQL/PostgreSQL) with a keen focus on Data Structures &amp; Algorithms, modular architecture, and secure API design. Seeking software engineering opportunities to build impactful digital products.</p>
       </section>
 
       <section class="resume-section education-section">
@@ -117,64 +118,78 @@
       <section class="resume-section">
         <h2>Technical Skills</h2>
         <ul class="skills-list">
-          <li><strong>Programming:</strong> C, C++, Java, Python, JavaScript, PHP</li>
-          <li><strong>Web &amp; Database:</strong> HTML, CSS, JavaScript, PHP, MySQL, SQL</li>
-          <li><strong>Core:</strong> OOP, Data Structures &amp; Algorithms, DBMS, Graph Algorithms, Web Development, Problem Solving</li>
-          <li><strong>Tools:</strong> Git, GitHub, Visual Studio Code, Figma</li>
+          <li><strong>Languages:</strong> C, C++, Python, JavaScript (ES6+), PHP, Java, SQL</li>
+          <li><strong>Frontend &amp; UI:</strong> Next.js, React, HTML5, CSS3, Tailwind CSS, Responsive Web Design</li>
+          <li><strong>Backend &amp; Databases:</strong> Node.js, Express, Supabase, MySQL, PostgreSQL, RESTful APIs</li>
+          <li><strong>Tools &amp; Cloud:</strong> Git, GitHub, Visual Studio Code, Vercel, Postman, Figma</li>
+          <li><strong>Core Concepts:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (OOP), DBMS, System Design</li>
         </ul>
       </section>
 
       <section class="resume-section">
         <h2>Selected Projects</h2>
         <div class="resume-item">
-          <h3>Smart City Complaint Management System</h3>
-          <p class="meta"><span>PHP, MySQL, JavaScript</span></p>
+          <h3>FYDP Project &amp; Team Portal</h3>
+          <p class="meta"><span>Next.js, React, Supabase, Tailwind CSS, JavaScript</span></p>
           <ul class="project-points">
-            <li>Developed citizen complaint submission and tracking with administrative workflows for complaints, staff, departments, and zones.</li>
-            <li>Structured separate frontend/backend modules and supplied ERD, schema, and SQL setup resources.</li>
+            <li>Developed a mobile-first team collaboration and milestone management platform with live Supabase database integration.</li>
+            <li>Built structured member directories, supervisor contact hubs, and real-time deliverable tracking workflows.</li>
           </ul>
           <div class="project-links">
-            <a href="https://github.com/mahamudul-hasan7/smart_city" target="_blank" rel="noopener noreferrer">Repository</a>
-            <a href="https://smart-city-mahamud.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href="https://github.com/mahamudul-hasan7/FYDP-Project-info-and-management-website" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a href="https://fydpinfo.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
           </div>
         </div>
 
         <div class="resume-item">
-          <h3>BrainRoot Digital Library</h3>
-          <p class="meta"><span>JavaScript, PHP, SQL</span></p>
+          <h3>BrainRoot Digital Library Platform</h3>
+          <p class="meta"><span>JavaScript, HTML5, CSS3, Web APIs, SQL</span></p>
           <ul class="project-points">
-            <li>Developed a digital library with accounts, collections, profiles, wishlist, ratings, and reading progress.</li>
-            <li>Built reusable authentication, API-client, storage, and database-backed modules.</li>
+            <li>Built a full-stack digital library application featuring user authentication, catalog exploration, reading progress, and wishlists.</li>
+            <li>Implemented structured relational database design for seamless book borrowing and user reading activity tracking.</li>
           </ul>
           <div class="project-links">
             <a href="https://github.com/mahamudul-hasan7/BrainRoot-Library" target="_blank" rel="noopener noreferrer">Repository</a>
-            <a href="https://library-mahamud.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href="https://library-mahamud.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
           </div>
         </div>
 
         <div class="resume-item">
-          <h3>Graph Algorithms in Java</h3>
-          <p class="meta"><span>Java, BFS, Floyd-Warshall</span></p>
+          <h3>E-Commerce Market Platform</h3>
+          <p class="meta"><span>Node.js, Express, SQL, JavaScript, REST APIs</span></p>
           <ul class="project-points">
-            <li>Implemented breadth-first search for graph traversal and Floyd-Warshall for all-pairs shortest paths.</li>
-            <li>Documented setup, sample usage, and time-complexity considerations.</li>
+            <li>Architected a multi-tier e-commerce system separating customer shopping interfaces, admin inventory dashboards, and backend RESTful services.</li>
+            <li>Designed relational database schema covering product variants, orders, role permissions, and secure checkout workflows.</li>
           </ul>
           <div class="project-links">
-            <a href="https://github.com/mahamudul-hasan/BFS_Algorithm" target="_blank" rel="noopener noreferrer">Repository</a>
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" target="_blank" rel="noopener noreferrer">Architecture Specs</a>
+            <a href="https://github.com/mahamudul-hasan7/e-commerce-market" target="_blank" rel="noopener noreferrer">Repository</a>
+          </div>
+        </div>
+
+        <div class="resume-item">
+          <h3>Data Structures &amp; Problem Solving</h3>
+          <p class="meta"><span>C++, STL, LeetCode, Algorithmic Analysis</span></p>
+          <ul class="project-points">
+            <li>Maintains 200+ structured solutions covering Trees, Graphs, Dynamic Programming, Linked Lists, Sorting, and Searching.</li>
+            <li>Analyzes and documents time and space complexities for technical interview and competitive programming readiness.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/mahamudul-hasan7/DSA-Problem-Solving" target="_blank" rel="noopener noreferrer">Repository</a>
           </div>
         </div>
       </section>
 
       <section class="resume-section">
         <h2>Campus Involvement</h2>
-        <p>Member of the Computer Club and Cultural Club; participates in technology-focused and cultural activities while strengthening teamwork and communication.</p>
+        <p>Active participant in UIU technology events and competitive programming practice, collaborating on group projects and fostering strong teamwork and communication skills.</p>
       </section>
 
       <section class="resume-section">
         <h2>Languages</h2>
         <ul class="language-list">
           <li><strong>Bengali:</strong> Native</li>
-          <li><strong>English:</strong> Working proficiency</li>
+          <li><strong>English:</strong> Working Proficiency</li>
           <li><strong>Hindi:</strong> Conversational</li>
         </ul>
       </section>

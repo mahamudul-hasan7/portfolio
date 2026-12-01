@@ -29,7 +29,7 @@
       if (nameIndex >= 0) {
         title.appendChild(document.createTextNode(headline.slice(0, nameIndex)));
         var highlight = document.createElement('span');
-        highlight.className = 'highlight';
+        highlight.className = 'hero-name-gradient';
         highlight.textContent = name;
         title.appendChild(highlight);
         title.appendChild(document.createTextNode(headline.slice(nameIndex + name.length)));
@@ -58,16 +58,16 @@
 
   function applyProjects(content) {
     var projects = content.projects || [];
-    document.querySelectorAll('.project-card').forEach(function (card, index) {
+    document.querySelectorAll('.project-card, .proj-card-v3').forEach(function (card, index) {
       var project = projects[index];
       if (!project) return;
-      text('.project-kicker', project.meta, card);
-      text('h3', project.title, card);
-      text('.project-desc', project.description, card);
-      var status = card.querySelector('.project-card-status');
-      if (status) status.textContent = project.status || status.textContent;
-      setTags(card.querySelector('.tech-badges'), project.tech);
-      var live = card.querySelector('.project-link-live');
+      text('.project-kicker, .proj-kicker-v3 span:first-child', project.meta, card);
+      text('h3, .proj-title-v3', project.title, card);
+      text('.project-desc, .proj-desc-v3', project.description, card);
+      var status = card.querySelector('.project-card-status, .proj-live-indicator, .proj-arch-indicator');
+      if (status && project.status) status.textContent = project.status;
+      setTags(card.querySelector('.tech-badges, .proj-tech-stack'), project.tech);
+      var live = card.querySelector('.project-link-live, .pbtn-primary');
       if (live && live.tagName === 'A') {
         if (project.liveUrl) {
           live.href = project.liveUrl;
@@ -76,7 +76,7 @@
           live.hidden = true;
         }
       }
-      var code = card.querySelector('.project-link-code');
+      var code = card.querySelector('.project-link-code, .pbtn-secondary');
       if (code && project.codeUrl) code.href = project.codeUrl;
     });
   }
@@ -86,7 +86,14 @@
     document.querySelectorAll('.blog-card').forEach(function (card, index) {
       var blog = blogs[index];
       if (!blog) return;
-      text('.blog-meta', [blog.date, blog.readTime].filter(Boolean).join(' · '), card);
+      var dateEl = card.querySelector('.blog-meta-date');
+      if (dateEl) {
+        dateEl.textContent = blog.date || '';
+      } else {
+        text('.blog-meta', [blog.date, blog.readTime].filter(Boolean).join(' · '), card);
+      }
+      var readTimeEl = card.querySelector('.blog-card-readtime');
+      if (readTimeEl && blog.readTime) readTimeEl.textContent = String(blog.readTime).toUpperCase();
       text('h3', blog.title, card);
       text('.project-desc', blog.description, card);
       setTags(card.querySelector('.tech-badges'), blog.tags);
@@ -95,7 +102,7 @@
     document.querySelectorAll('.blog-pg-card').forEach(function (card, index) {
       var blog = blogs[index];
       if (!blog) return;
-      text('.blog-pg-date', String(blog.date || '').toUpperCase(), card);
+      text('.blog-pg-date', String(blog.date || '').toUpperCase() + (blog.readTime ? ' · ' + String(blog.readTime).toUpperCase() : ''), card);
       text('.blog-pg-title', blog.title, card);
       text('.blog-pg-desc', blog.description, card);
       var footerTags = card.querySelector('.blog-pg-footer .blog-pg-tags');
@@ -106,15 +113,11 @@
 
   function applySkills(content) {
     var skills = content.skills || [];
-    document.querySelectorAll('.skill-ring-card').forEach(function (card, index) {
+    document.querySelectorAll('.skill-chip-card').forEach(function (card, index) {
       var skill = skills[index];
       if (!skill) return;
-      text('.srg-name', skill.name, card);
-      text('.srg-pct', skill.level + '%', card);
-      var fill = card.querySelector('.srg-fill');
-      if (fill) fill.dataset.pct = skill.level;
-      var center = card.querySelector('.srg-center span');
-      if (center) center.textContent = String(skill.name || '').slice(0, 2).toUpperCase();
+      text('.skill-chip-title', skill.name, card);
+      text('.skill-chip-sub', skill.focus, card);
     });
   }
 

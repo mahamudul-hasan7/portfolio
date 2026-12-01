@@ -43,11 +43,11 @@ window.addEventListener('pageshow', _restoreScrollPos);
 function applyPortfolioTheme(isLight) {
   if (isLight) {
     document.documentElement.classList.add('light');
-    document.body.classList.add('light');
+    if (document.body) document.body.classList.add('light');
     localStorage.setItem('theme', 'light');
   } else {
     document.documentElement.classList.remove('light');
-    document.body.classList.remove('light');
+    if (document.body) document.body.classList.remove('light');
     localStorage.setItem('theme', 'dark');
   }
 }
@@ -185,39 +185,30 @@ document.addEventListener('DOMContentLoaded', function() {
   const nav = document.querySelector('.navbar');
   const primaryNav = document.getElementById('primaryNav');
   const navToggle = document.getElementById('navToggle');
+  const navBackdrop = document.getElementById('navBackdrop');
   let visibleActiveId = '';
-
-  function keepActiveLinkVisible(link) {
-    if (!primaryNav || !link || window.innerWidth > 900) return;
-
-    const navBox = primaryNav.getBoundingClientRect();
-    const linkBox = link.getBoundingClientRect();
-    const edgePadding = 12;
-
-    if (linkBox.left < navBox.left + edgePadding || linkBox.right > navBox.right - edgePadding) {
-      const targetLeft = primaryNav.scrollLeft
-        + (linkBox.left - navBox.left)
-        - (primaryNav.clientWidth - linkBox.width) / 2;
-      primaryNav.scrollTo({
-        left: Math.max(0, targetLeft),
-        behavior: 'smooth'
-      });
-    }
-  }
 
   function closeMobileMenu() {
     if (!nav || !navToggle) return;
     nav.classList.remove('nav-open');
+    document.body.classList.remove('nav-open');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open menu');
   }
 
   if (nav && navToggle) {
-    navToggle.addEventListener('click', function() {
+    navToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
       const isOpen = nav.classList.toggle('nav-open');
+      document.body.classList.toggle('nav-open', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
       navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
+
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', closeMobileMenu);
+      navBackdrop.addEventListener('touchstart', closeMobileMenu, { passive: true });
+    }
 
     navLinks.forEach(function(link) {
       link.addEventListener('click', function() {
@@ -237,8 +228,10 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+
   function onScroll() {
-    const scrollPos = window.scrollY || document.documentElement.scrollTop;
+    const scrollPos = window.scrollY || document.documentElement.scrollTop || 0;
     const navOffset = (nav ? nav.offsetHeight : 0) + 16;
     let activeId = '';
 
@@ -259,8 +252,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (activeId && activeId !== visibleActiveId) {
       visibleActiveId = activeId;
-      keepActiveLinkVisible(activeLink);
     }
+
+    if (nav) {
+      const menuOpen = nav.classList.contains('nav-open');
+      if (menuOpen || scrollPos <= 60) {
+        nav.classList.remove('nav-hidden');
+      } else {
+        const delta = scrollPos - lastScrollY;
+        if (delta > 6 && scrollPos > 90) {
+          nav.classList.add('nav-hidden');
+        } else if (delta < -6) {
+          nav.classList.remove('nav-hidden');
+        }
+      }
+    }
+    lastScrollY = scrollPos;
   }
 
   let navTicking = false;
@@ -592,35 +599,50 @@ document.addEventListener('DOMContentLoaded', async function() {
     });
   })();
 
+  function revealElement(el) {
+    if (el.classList.contains('fade-in')) {
+      el.style.animationPlayState = 'running';
+      el.classList.add('sr-revealed');
+      el.querySelectorAll('.fade-in').forEach(function(child) {
+        child.style.animationPlayState = 'running';
+      });
+    }
+    if (el.classList.contains('reveal')) {
+      el.classList.add('revealed');
+    }
+  }
+
+  function revealInViewport() {
+    var viewHeight = window.innerHeight || document.documentElement.clientHeight || 900;
+    fadeEls.forEach(function(el) {
+      if (el.getBoundingClientRect().top <= viewHeight + 40) revealElement(el);
+    });
+    revealEls.forEach(function(el) {
+      if (el.getBoundingClientRect().top <= viewHeight + 40) revealElement(el);
+    });
+  }
+
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(function(entries, observer) {
       entries.forEach(function(entry) {
         if (!entry.isIntersecting) return;
-        const el = entry.target;
-        if (el.classList.contains('fade-in')) {
-          el.style.animationPlayState = 'running';
-          el.classList.add('sr-revealed');
-          // Also play any fade-in children
-          el.querySelectorAll('.fade-in').forEach(function(child) {
-            child.style.animationPlayState = 'running';
-          });
-        }
-        if (el.classList.contains('reveal')) {
-          el.classList.add('revealed');
-        }
-        observer.unobserve(el);
+        revealElement(entry.target);
+        observer.unobserve(entry.target);
       });
     }, {
       root: null,
-      rootMargin: '0px 0px -72px 0px',
-      threshold: 0.06
+      rootMargin: '0px 0px -24px 0px',
+      threshold: 0.02
     });
 
     fadeEls.forEach(function(el) { revealObserver.observe(el); });
     revealEls.forEach(function(el) { revealObserver.observe(el); });
+    revealInViewport();
+    window.addEventListener('load', revealInViewport, { once: true });
+    window.addEventListener('scroll', revealInViewport, { passive: true });
   } else {
-    fadeEls.forEach(function(el) { el.style.animationPlayState = 'running'; });
-    revealEls.forEach(function(el) { el.classList.add('revealed'); });
+    fadeEls.forEach(function(el) { revealElement(el); });
+    revealEls.forEach(function(el) { revealElement(el); });
   }
 });
 // Smooth scroll with sticky-navbar offset for all in-page anchors.
@@ -800,19 +822,10 @@ projectOpenMoreButtons.forEach(function(button) {
   update();
 })();
 
-// Skills v2: ring fill + counter animations
+// Skills: counter animations
 (function () {
   var _wrapper = document.querySelector('.skills-wrapper');
   if (!_wrapper) return;
-  var _circumference = 175.93;
-
-  function _fillRings() {
-    document.querySelectorAll('.srg-fill').forEach(function (ring) {
-      var pct = parseFloat(ring.dataset.pct) / 100;
-      ring.style.stroke = ring.dataset.color;
-      ring.style.strokeDashoffset = _circumference * (1 - pct);
-    });
-  }
 
   function _countUp() {
     document.querySelectorAll('.skill-stat-num').forEach(function (el) {
@@ -832,110 +845,58 @@ projectOpenMoreButtons.forEach(function(button) {
     new IntersectionObserver(function (entries, obs) {
       if (!entries[0].isIntersecting || _fired) return;
       _fired = true;
-      setTimeout(_fillRings, 220);
-      setTimeout(_countUp, 360);
+      setTimeout(_countUp, 200);
       obs.disconnect();
     }, { threshold: 0.1 }).observe(_wrapper);
   } else {
-    _fillRings();
     _countUp();
   }
-})();
-
-// ── Music Player ──
-(function () {
-  var btn       = document.getElementById('musicBtn');
-  var audio     = document.getElementById('bgMusic');
-  var iconPlay  = btn && btn.querySelector('.music-icon-play');
-  var iconPause = btn && btn.querySelector('.music-icon-pause');
-  if (!btn || !audio) return;
-
-  // এখানে নতুন file যোগ করো — যেগুলো নেই সেগুলো auto skip হবে
-  var playlist = [
-    'assets/music/background.mp3'
-  ];
-  var available  = playlist.slice();
-  var playing    = false;
-  var currentSrc = '';
-
-  // Use metadata preload only to avoid downloading the full audio immediately
-  try {
-    audio.preload = 'metadata';
-    // Do not call load() to prevent immediate full download on low-bandwidth devices
-  } catch (e) {
-    // ignore
-  }
-
-  function setUI(state) {
-    playing = state;
-    btn.classList.toggle('playing', state);
-    btn.setAttribute('aria-pressed', String(state));
-    btn.setAttribute('aria-label', state ? 'Pause background music' : 'Play background music');
-    iconPlay.style.display  = state ? 'none' : '';
-    iconPause.style.display = state ? '' : 'none';
-  }
-
-  function pickRandom(exclude) {
-    var pool = available.filter(function (s) { return s !== exclude; });
-    if (!pool.length) pool = available.slice();
-    if (!pool.length) return null;
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
-  function tryPlay(exclude) {
-    var src = pickRandom(exclude);
-    if (!src) { setUI(false); return; }
-    currentSrc = src;
-    audio.src  = src;
-    audio.load();
-    audio.play()
-      .then(function () { setUI(true); })
-      .catch(function () { setUI(false); });
-  }
-
-  // গান শেষ হলে নতুন random গান বাজবে
-  audio.addEventListener('ended', function () {
-    tryPlay(currentSrc);
-  });
-
-  // file না থাকলে সেটা playlist থেকে বাদ দিয়ে পরেরটা চেষ্টা করবে
-  audio.addEventListener('error', function () {
-    available = available.filter(function (s) { return s !== currentSrc; });
-    if (playing) tryPlay(currentSrc);
-  });
-
-  btn.addEventListener('click', function () {
-    if (playing) {
-      audio.pause();
-      setUI(false);
-    } else {
-      if (currentSrc) {
-        audio.play()
-          .then(function () { setUI(true); })
-          .catch(function () { tryPlay(currentSrc); });
-      } else {
-        tryPlay(null);
-      }
-    }
-  });
 })();
 
 /* ─────────────────────────────────────────
    SCROLL PROGRESS BAR
 ───────────────────────────────────────── */
 (function () {
-  var bar = document.getElementById('scrollProgressBar');
-  if (!bar) return;
+  function initProgressBar() {
+    var bar = document.getElementById('scrollProgressBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'scrollProgressBar';
+      bar.className = 'scroll-progress-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.prepend(bar);
+    }
 
-  function updateBar() {
-    var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    bar.style.width = pct + '%';
+    var ticking = false;
+    function updateBar() {
+      var scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      var scrollHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      var clientHeight = window.innerHeight || document.documentElement.clientHeight || 0;
+      var maxScroll = scrollHeight - clientHeight;
+      var pct = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+
+    function requestBarUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        updateBar();
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', requestBarUpdate, { passive: true });
+    window.addEventListener('resize', requestBarUpdate, { passive: true });
+    window.addEventListener('load', updateBar);
+    updateBar();
   }
 
-  window.addEventListener('scroll', updateBar, { passive: true });
-  updateBar();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgressBar);
+  } else {
+    initProgressBar();
+  }
 })();
 
 /* ─────────────────────────────────────────
@@ -1017,75 +978,138 @@ projectOpenMoreButtons.forEach(function(button) {
     var h12   = hours % 12 || 12;
     var m2    = mins < 10 ? '0' + mins : String(mins);
 
-    el.textContent = h12 + ':' + m2 + ' ' + ampm + ' · Dhaka';
+    el.textContent = h12 + ':' + m2 + ' ' + ampm;
   }
 
   updateTime();
   setInterval(updateTime, 1000);
 })();
 
-/* ─────────────────────────────────────────
-   SKILL RING TOOLTIP
-───────────────────────────────────────── */
-(function () {
-  var tip = document.getElementById('skTooltip');
-  if (!tip) return;
 
-  document.querySelectorAll('.skill-ring-card').forEach(function (card) {
-    card.addEventListener('mouseenter', function () {
-      var nameEl = card.querySelector('.srg-name');
-      var pctEl  = card.querySelector('.srg-pct');
-      var years  = card.dataset.years || '';
-      if (!nameEl) return;
 
-      // Build tooltip content using safe DOM/text nodes to avoid XSS
-      tip.textContent = '';
-      var nameSpan = document.createElement('span');
-      nameSpan.className = 'stt-name';
-      nameSpan.textContent = nameEl.textContent || '';
+// Project Category Filter Handler
+(function() {
+  const filterBtns = document.querySelectorAll('.proj-filter-btn');
+  const projectCards = document.querySelectorAll('.projects-list .project-card');
+  if (!filterBtns.length || !projectCards.length) return;
 
-      var rowDiv = document.createElement('div');
-      rowDiv.className = 'stt-row';
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
 
-      var pctSpan = document.createElement('span');
-      pctSpan.className = 'stt-pct';
-      pctSpan.textContent = pctEl ? pctEl.textContent : '';
-
-      var sepSpan = document.createElement('span');
-      sepSpan.className = 'stt-sep';
-      sepSpan.textContent = '·';
-
-      var yearsSpan = document.createElement('span');
-      yearsSpan.className = 'stt-years';
-      yearsSpan.textContent = years;
-
-      rowDiv.appendChild(pctSpan);
-      rowDiv.appendChild(sepSpan);
-      rowDiv.appendChild(yearsSpan);
-
-      tip.appendChild(nameSpan);
-      tip.appendChild(rowDiv);
-
-      positionTip(card);
-      tip.classList.add('stt-visible');
-    });
-
-    card.addEventListener('mouseleave', function () {
-      tip.classList.remove('stt-visible');
+      const filter = btn.dataset.filter || 'all';
+      projectCards.forEach(function(card) {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        } else {
+          card.style.display = 'none';
+        }
+      });
     });
   });
+})();
 
-  function positionTip(card) {
-    var rect = card.getBoundingClientRect();
-    var tipH = tip.offsetHeight || 54;
-    var tipW = tip.offsetWidth  || 130;
-    var left = rect.left + rect.width  / 2 - tipW / 2;
-    var top  = rect.top  - tipH - 10;
-    // Flip below card if not enough room above
-    if (top < 8) top = rect.bottom + 10;
-    // Clamp horizontally inside viewport
-    left = Math.max(8, Math.min(left, window.innerWidth - tipW - 8));
-    tip.style.left = left + 'px';
-    tip.style.top  = top  + 'px';
-  }
+// Project Details Accordion Toggle
+(function() {
+  const toggleBtns = document.querySelectorAll('.project-read-more');
+  toggleBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const controlsId = btn.getAttribute('aria-controls');
+      const target = controlsId ? document.getElementById(controlsId) : null;
+      if (!target) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      target.hidden = isExpanded;
+    });
+  });
+})();
+
+
+// V3 Project Category Tab Switcher
+(function() {
+  const tabBtns = document.querySelectorAll('.proj-tab-btn');
+  const projectCards = document.querySelectorAll('.proj-card-v3');
+  if (!tabBtns.length || !projectCards.length) return;
+
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabBtns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const filter = btn.dataset.filter || 'all';
+      projectCards.forEach(function(card) {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+})();
+
+// Mobile App-Style Bottom Navigation Dock (<= 900px only)
+(function() {
+  if (!document.querySelector('.navbar') || document.querySelector('.mobile-bottom-dock')) return;
+
+  var currentPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+  var dockItems = [
+    { href: '/', label: 'Home', path: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z' },
+    { href: '/projects', label: 'Projects', path: 'M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z' },
+    { href: '/blogs', label: 'Blogs', path: 'M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zm3 4h8M8 12h8M8 16h5' },
+    { href: '/resume', label: 'CV', path: 'M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zm7 0v5h5M9 13h6M9 17h4' },
+    { href: '/contact', label: 'Contact', path: 'M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm0 1l8 6 8-6' }
+  ];
+
+  var dock = document.createElement('nav');
+  dock.className = 'mobile-bottom-dock';
+  dock.setAttribute('aria-label', 'Mobile quick navigation');
+
+  var svgNS = 'http://www.w3.org/2000/svg';
+  dockItems.forEach(function(item) {
+    var a = document.createElement('a');
+    a.href = item.href;
+    a.className = 'mobile-dock-link';
+    if (currentPath === item.href) {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    }
+
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    var p = document.createElementNS(svgNS, 'path');
+    p.setAttribute('d', item.path);
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '1.9');
+    p.setAttribute('stroke-linecap', 'round');
+    p.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(p);
+
+    var span = document.createElement('span');
+    span.textContent = item.label;
+
+    a.appendChild(svg);
+    a.appendChild(span);
+    dock.appendChild(a);
+  });
+
+  document.body.appendChild(dock);
 })();
